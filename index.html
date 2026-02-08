@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Content Pipeline Ultimate</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-gradient-start: #667eea;
+            --bg-gradient-end: #764ba2;
+            --primary: #667eea;
+            --secondary: #48bb78;
+            --danger: #f56565;
+            --warning: #ed8936;
+            --info: #4299e1;
+            --bg-main: #ffffff;
+            --bg-section: #f8f9fa;
+            --text-primary: #2d3748;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            --border: #e2e8f0;
+            --success: #48bb78;
+        }
+
+        body.dark-mode {
+            --bg-main: #1a202c;
+            --bg-section: #2d3748;
+            --text-primary: #f7fafc;
+            --text-secondary: #e2e8f0;
+            --text-muted: #a0aec0;
+            --border: #4a5568;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            min-height: 100vh;
+            padding: 1%;
+            transition: all 0.3s;
+        }
+
+        .container {
+            max-width: 100%;
+            background: var(--bg-main);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            color: white;
+            padding: 12px 1%;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .header p {
+            font-size: 9px;
+            opacity: 0.9;
+        }
+
+        .header-controls {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 5px;
+        }
+
+        .icon-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 6px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .content {
+            padding: 1%;
+        }
+
+        .section {
+            margin-bottom: 12px;
+            background: var(--bg-section);
+            border-radius: 8px;
+            padding: 10px 1%;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .badge {
+            background: var(--primary);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge.success { background: var(--success); }
+        .badge.warning { background: var(--warning); }
+        .badge.info { background: var(--info); }
+
+        label {
+            display: block;
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 3px;
+        }
+
+        select, input[type="text"], input[type="date"] {
+            width: 100%;
+            padding: 7px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 11px;
+            margin-bottom: 8px;
+            transition: all 0.3s;
+            background: var(--bg-main);
+            color: var(--text-primary);
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 6px;
+            position: relative;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            color: white;
+        }
+
+        .btn-secondary { background: var(--secondary); color: white; }
+        .btn-warning { background: var(--warning); color: white; }
+        .btn-info { background: var(--info); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none !important;
+            filter: grayscale(0.5);
+            position: relative;
+        }
+
+        .btn:disabled::after {
+            content: '🔒';
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+            margin-bottom: 8px;
+        }
+
+        .helper-message {
+            background: rgba(102, 126, 234, 0.1);
+            border-left: 3px solid var(--primary);
+            padding: 8px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            font-size: 10px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .helper-message.warning {
+            background: rgba(237, 137, 54, 0.1);
+            border-left-color: var(--warning);
+        }
+
+        .helper-message.success {
+            background: rgba(72, 187, 120, 0.1);
+            border-left-color: var(--success);
+        }
+
+        .output {
+            background: var(--bg-main);
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            padding: 10px;
+            margin-top: 8px;
+            min-height: 80px;
+            font-size: 11px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            display: none;
+            position: relative;
+        }
+
+        .output.show { display: block; }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .output-title {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 12px;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .quick-btn {
+            padding: 3px 6px;
+            border: none;
+            border-radius: 4px;
+            font-size: 9px;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .quick-btn.copy { background: #4299e1; color: white; }
+        .quick-btn.share { background: #48bb78; color: white; }
+        .quick-btn.download { background: #ed8936; color: white; }
+        .quick-btn.edit { background: #9f7aea; color: white; }
+        .quick-btn.star { background: #ecc94b; color: white; }
+
+        .quick-btn:hover { transform: scale(1.05); }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            padding: 6px;
+            background: var(--bg-section);
+            border-radius: 4px;
+            margin-bottom: 6px;
+            font-size: 9px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 13px;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 8px;
+            text-transform: uppercase;
+        }
+
+        .quality-score {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            background: var(--bg-section);
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .score-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            color: white;
+        }
+
+        .score-details {
+            flex: 1;
+            font-size: 10px;
+        }
+
+        .score-label {
+            font-weight: 600;
+            margin-bottom: 2px;
+            color: var(--text-primary);
+        }
+
+        .score-desc {
+            color: var(--text-muted);
+            font-size: 9px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 15px;
+            display: none;
+        }
+
+        .loading.show { display: block; }
+
+        .spinner {
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 6px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .status {
+            background: var(--bg-section);
+            border-left: 4px solid var(--primary);
+            padding: 6px 8px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            color: var(--text-primary);
+            display: none;
+        }
+
+        .status.show { display: block; }
+
+        .tabs {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 12px;
+            background: var(--bg-section);
+            padding: 4px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 6px 10px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            background: var(--bg-main);
+            color: var(--primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .template-card {
+            background: var(--bg-main);
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            padding: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .template-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .template-card.selected {
+            border-color: var(--primary);
+            background: rgba(102,126,234,0.1);
+        }
+
+        .template-name {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .template-desc {
+            font-size: 8px;
+            color: var(--text-muted);
+        }
+
+        .hashtags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 6px;
+        }
+
+        .hashtag {
+            background: rgba(102,126,234,0.1);
+            color: var(--primary);
+            padding: 3px 6px;
+            border-radius: 10px;
+            font-size: 9px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .hashtag:hover {
+            background: rgba(102,126,234,0.2);
+        }
+
+        .tool-section {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .metric-card {
+            background: var(--bg-main);
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .metric-label {
+            font-size: 9px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .calendar-view {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8px;
+            margin-top: 8px;
+        }
+
+        .calendar-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px;
+            margin-bottom: 6px;
+            background: var(--bg-section);
+            border-radius: 4px;
+            font-size: 10px;
+        }
+
+        .calendar-date {
+            background: var(--primary);
+            color: white;
+            padding: 4px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 9px;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .calendar-content {
+            flex: 1;
+            color: var(--text-secondary);
+        }
+
+        .brand-voice-card {
+            background: var(--bg-main);
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            padding: 8px;
+            margin-bottom: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .brand-voice-card:hover {
+            border-color: var(--primary);
+        }
+
+        .brand-voice-card.active {
+            border-color: var(--primary);
+            background: rgba(102,126,234,0.1);
+        }
+
+        .brand-voice-name {
+            font-weight: 600;
+            font-size: 11px;
+            color: var(--text-primary);
+            margin-bottom: 3px;
+        }
+
+        .brand-voice-desc {
+            font-size: 9px;
+            color: var(--text-muted);
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .progress-bar {
+            background: var(--border);
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .theme-selector {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .theme-option {
+            width: 100%;
+            height: 30px;
+            border-radius: 6px;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .theme-option:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-option.active {
+            border-color: white;
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .export-format-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .format-btn {
+            padding: 8px;
+            border: 2px solid var(--border);
+            background: var(--bg-main);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+
+        .format-btn:hover {
+            border-color: var(--primary);
+            background: rgba(102,126,234,0.1);
+        }
+
+        .history-item {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8px;
+            margin-bottom: 6px;
+            font-size: 10px;
+        }
+
+        .history-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .history-item-type {
+            background: var(--primary);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .cta-suggestion {
+            background: rgba(72, 187, 120, 0.1);
+            border-left: 3px solid var(--success);
+            padding: 8px;
+            margin-top: 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            color: var(--text-primary);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 5%;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-main);
+            border-radius: 12px;
+            padding: 15px;
+            max-width: 400px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .modal-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .tools-status-indicator {
+            padding: 8px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-size: 10px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .tools-status-indicator.locked {
+            background: rgba(237, 137, 54, 0.1);
+            color: var(--warning);
+            border: 2px dashed var(--warning);
+        }
+
+        .tools-status-indicator.unlocked {
+            background: rgba(72, 187, 120, 0.1);
+            color: var(--success);
+            border: 2px solid var(--success);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 2026 Content Pipeline ULTIMATE</h1>
+            <p>Complete AI Content Generation & Management Suite</p>
+            <div class="header-controls">
+                <button class="icon-btn" onclick="toggleDarkMode()" title="Toggle Dark Mode">🌙</button>
+                <button class="icon-btn" onclick="openSettings()" title="Settings">⚙️</button>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('generate')">Generate</button>
+                <button class="tab" onclick="switchTab('tools')">AI Tools</button>
+                <button class="tab" onclick="switchTab('templates')">Templates</button>
+                <button class="tab" onclick="switchTab('batch')">Batch</button>
+                <button class="tab" onclick="switchTab('calendar')">Calendar</button>
+                <button class="tab" onclick="switchTab('brand')">Brand</button>
+                <button class="tab" onclick="switchTab('analytics')">Analytics</button>
+            </div>
+
+            <!-- Generate Tab -->
+            <div id="generate-tab" class="tab-content active">
+                <div class="section">
+                    <div class="section-title">
+                        <span>📝 Content Configuration</span>
+                        <span class="badge">Pro</span>
+                    </div>
+
+                    <label>Content Type</label>
+                    <select id="contentType" onchange="updateTemplates()">
+                        <option value="blog">📰 Blog Post</option>
+                        <option value="social">📱 Social Media</option>
+                        <option value="email">📧 Email</option>
+                        <option value="video">🎬 Video Script</option>
+                        <option value="product">🛍️ Product</option>
+                        <option value="ad">📣 Advertisement</option>
+                        <option value="seo">🔍 SEO Article</option>
+                        <option value="press">📰 Press Release</option>
+                    </select>
+
+                    <label>Industry / Niche</label>
+                    <select id="industry">
+                        <option value="technology">💻 Technology</option>
+                        <option value="health">🏥 Health & Wellness</option>
+                        <option value="finance">💰 Finance</option>
+                        <option value="education">📚 Education</option>
+                        <option value="ecommerce">🛒 E-commerce</option>
+                        <option value="realestate">🏠 Real Estate</option>
+                        <option value="food">🍔 Food & Beverage</option>
+                        <option value="travel">✈️ Travel</option>
+                        <option value="fashion">👗 Fashion</option>
+                        <option value="fitness">💪 Fitness</option>
+                        <option value="business">💼 Business</option>
+                        <option value="lifestyle">🌟 Lifestyle</option>
+                    </select>
+
+                    <label>Topic Selection</label>
+                    <select id="topic">
+                        <option value="latest trends">Latest Trends 🔥</option>
+                        <option value="how-to guide">How-To Guide</option>
+                        <option value="product launch">Product Launch</option>
+                        <option value="case study">Case Study</option>
+                        <option value="tips and tricks">Tips & Tricks</option>
+                        <option value="comparison">Comparison</option>
+                        <option value="news update">News Update</option>
+                        <option value="tutorial">Tutorial</option>
+                        <option value="review">Review</option>
+                        <option value="interview">Interview</option>
+                    </select>
+
+                    <div class="two-col">
+                        <div>
+                            <label>Content Length</label>
+                            <select id="length">
+                                <option value="short">⚡ Short</option>
+                                <option value="medium" selected>📄 Medium</option>
+                                <option value="long">📖 Long</option>
+                                <option value="extended">📚 Extended</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>SEO Level</label>
+                            <select id="seoLevel">
+                                <option value="basic">Basic</option>
+                                <option value="standard" selected>Standard</option>
+                                <option value="advanced">Advanced</option>
+                                <option value="expert">Expert</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="two-col">
+                        <div>
+                            <label>Tone & Style</label>
+                            <select id="tone">
+                                <option value="professional">👔 Professional</option>
+                                <option value="casual">😊 Casual</option>
+                                <option value="enthusiastic">🎉 Enthusiastic</option>
+                                <option value="authoritative">📊 Authoritative</option>
+                                <option value="friendly">🤝 Friendly</option>
+                                <option value="humorous">😄 Humorous</option>
+                                <option value="inspirational">✨ Inspirational</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Language</label>
+                            <select id="language">
+                                <option value="english">🇺🇸 English</option>
+                                <option value="spanish">🇪🇸 Spanish</option>
+                                <option value="french">🇫🇷 French</option>
+                                <option value="german">🇩🇪 German</option>
+                                <option value="italian">🇮🇹 Italian</option>
+                                <option value="portuguese">🇵🇹 Portuguese</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <label>Target Audience</label>
+                    <select id="audience">
+                        <option value="general">General Audience</option>
+                        <option value="professionals">Professionals</option>
+                        <option value="students">Students</option>
+                        <option value="entrepreneurs">Entrepreneurs</option>
+                        <option value="tech-savvy">Tech-Savvy</option>
+                        <option value="beginners">Beginners</option>
+                        <option value="experts">Experts</option>
+                        <option value="millennials">Millennials</option>
+                        <option value="gen-z">Gen Z</option>
+                        <option value="seniors">Seniors</option>
+                    </select>
+
+                    <label>Writing Style Preset</label>
+                    <select id="writingStyle">
+                        <option value="standard">Standard</option>
+                        <option value="hemingway">Hemingway (Concise)</option>
+                        <option value="shakespeare">Shakespearean</option>
+                        <option value="modern-blog">Modern Blog</option>
+                        <option value="storytelling">Storytelling</option>
+                        <option value="data-driven">Data-Driven</option>
+                        <option value="conversational">Conversational</option>
+                    </select>
+
+                    <button class="btn btn-primary" onclick="generateContent()">
+                        ✨ Generate Content
+                    </button>
+                </div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <div style="font-size: 11px; color: var(--text-secondary);">AI is generating...</div>
+                </div>
+
+                <div class="status" id="status"></div>
+
+                <div class="output" id="output">
+                    <div class="output-header">
+                        <span class="output-title">Generated Content</span>
+                        <div class="quick-actions">
+                            <button class="quick-btn copy" onclick="copyContent()">📋</button>
+                            <button class="quick-btn share" onclick="shareContent()">🔗</button>
+                            <button class="quick-btn download" onclick="openExportModal()">💾</button>
+                            <button class="quick-btn star" onclick="starContent()">⭐</button>
+                        </div>
+                    </div>
+
+                    <div class="quality-score" id="qualityScore"></div>
+
+                    <div class="stats-bar">
+                        <div class="stat-item">
+                            <div class="stat-value" id="wordCount">0</div>
+                            <div class="stat-label">Words</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="charCount">0</div>
+                            <div class="stat-label">Chars</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="readTime">0m</div>
+                            <div class="stat-label">Read</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="engagement">0</div>
+                            <div class="stat-label">Score</div>
+                        </div>
+                    </div>
+
+                    <div id="generatedText"></div>
+                    <div class="hashtags" id="hashtags"></div>
+                    <div class="cta-suggestion" id="ctaSuggestion"></div>
+                </div>
+            </div>
+
+            <!-- AI Tools Tab -->
+            <div id="tools-tab" class="tab-content">
+                <div id="toolsStatusIndicator" class="tools-status-indicator locked">
+                    🔒 Generate content first to unlock AI Tools
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <span>🤖 AI Content Tools</span>
+                        <span class="badge info">Smart</span>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" id="btnParaphrase" onclick="paraphraseContent()" disabled>
+                            🔄 Paraphrase
+                        </button>
+                        <button class="btn btn-info" id="btnToneShift" onclick="openToneShifter()" disabled>
+                            🎭 Tone Shift
+                        </button>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-warning" id="btnShorten" onclick="adjustLength('shorter')" disabled>
+                            ⬇️ Shorten
+                        </button>
+                        <button class="btn btn-warning" id="btnLengthen" onclick="adjustLength('longer')" disabled>
+                            ⬆️ Lengthen
+                        </button>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-primary" id="btnEmojis" onclick="injectEmojis()" disabled>
+                            😊 Add Emojis
+                        </button>
+                        <button class="btn btn-success" id="btnCTA" onclick="generateCTA()" disabled>
+                            📢 Generate CTA
+                        </button>
+                    </div>
+
+                    <button class="btn btn-info" id="btnReadability" onclick="improveReadability()" disabled>
+                        📖 Improve Readability
+                    </button>
+
+                    <div class="tool-section">
+                        <label>Content Enhancement</label>
+                        <select id="enhancementType">
+                            <option value="seo">SEO Optimize</option>
+                            <option value="engagement">Boost Engagement</option>
+                            <option value="clarity">Improve Clarity</option>
+                            <option value="persuasion">Add Persuasion</option>
+                        </select>
+                        <button class="btn btn-primary" id="btnEnhance" onclick="enhanceContent()" disabled>
+                            ✨ Enhance
+                        </button>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <span>📊 Content Analysis</span>
+                    </div>
+                    <div id="analysisResults">
+                        <div style="text-align: center; padding: 15px; color: var(--text-muted); font-size: 10px;">
+                            Generate content to see analysis
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Templates Tab -->
+            <div id="templates-tab" class="tab-content">
+                <div class="section">
+                    <div class="section-title">
+                        <span>📚 Template Library</span>
+                        <span class="badge">24+</span>
+                    </div>
+                    <div class="template-grid" id="templateGrid"></div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <span>💾 Saved Templates</span>
+                    </div>
+                    <div id="savedTemplates">
+                        <div style="text-align: center; padding: 15px; color: var(--text-muted); font-size: 10px;">
+                            No saved templates yet
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="saveCurrentAsTemplate()">
+                        💾 Save Current as Template
+                    </button>
+                </div>
+            </div>
+
+            <!-- Batch Tab -->
+            <div id="batch-tab" class="tab-content">
+                <div class="section">
+                    <div class="section-title">
+                        <span>⚡ Batch Generator</span>
+                        <span class="badge warning">5x</span>
+                    </div>
+
+                    <label>Number of Pieces</label>
+                    <select id="batchCount">
+                        <option value="3">3 Pieces</option>
+                        <option value="5" selected>5 Pieces</option>
+                        <option value="10">10 Pieces</option>
+                    </select>
+
+                    <label>Batch Type</label>
+                    <select id="batchType">
+                        <option value="social">Social Series</option>
+                        <option value="blog">Blog Series</option>
+                        <option value="email">Email Sequence</option>
+                        <option value="mixed">Mixed Types</option>
+                    </select>
+
+                    <button class="btn btn-warning" onclick="generateBatch()">
+                        ⚡ Generate Batch
+                    </button>
+                </div>
+
+                <div id="batchOutput"></div>
+            </div>
+
+            <!-- Calendar Tab -->
+            <div id="calendar-tab" class="tab-content">
+                <div class="section">
+                    <div class="section-title">
+                        <span>📅 Content Calendar</span>
+                        <span class="badge success">Schedule</span>
+                    </div>
+
+                    <label>Schedule Date</label>
+                    <input type="date" id="scheduleDate">
+
+                    <label>Best Time to Post</label>
+                    <select id="postTime">
+                        <option value="morning">🌅 Morning (8-10 AM)</option>
+                        <option value="noon">☀️ Noon (12-2 PM)</option>
+                        <option value="evening">🌆 Evening (5-7 PM)</option>
+                        <option value="night">🌙 Night (8-10 PM)</option>
+                    </select>
+
+                    <button class="btn btn-success" onclick="scheduleContent()">
+                        📅 Schedule Content
+                    </button>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <span>📋 Scheduled Posts</span>
+                    </div>
+                    <div class="calendar-view" id="scheduledPosts">
+                        <div style="text-align: center; padding: 15px; color: var(--text-muted); font-size: 10px;">
+                            No scheduled content
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brand Tab -->
+            <div id="brand-tab" class="tab-content">
+                <div class="section">
+                    <div class="section-title">
+                        <span>🎨 Brand Voice Presets</span>
+                        <span class="badge">Custom</span>
+                    </div>
+
+                    <div id="brandVoices"></div>
+
+                    <button class="btn btn-primary" onclick="createBrandVoice()">
+                        ➕ Create Brand Voice
+                    </button>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <span>🎨 Theme Customization</span>
+                    </div>
+                    <div class="theme-selector">
+                        <div class="theme-option active" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);" onclick="changeTheme('purple')" title="Purple"></div>
+                        <div class="theme-option" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);" onclick="changeTheme('pink')" title="Pink"></div>
+                        <div class="theme-option" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);" onclick="changeTheme('blue')" title="Blue"></div>
+                        <div class="theme-option" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);" onclick="changeTheme('green')" title="Green"></div>
+                        <div class="theme-option" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);" onclick="changeTheme('sunset')" title="Sunset"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div id="analytics-tab" class="tab-content">
+                <div class="section">
+                    <div class="section-title">
+                        <span>📊 Performance Metrics</span>
+                    </div>
+                    <div class="metrics">
+                        <div class="metric-card">
+                            <div class="metric-value" id="totalGenerated">0</div>
+                            <div class="metric-label">Generated</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="avgLength">0</div>
+                            <div class="metric-label">Avg Words</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="mostUsedType">—</div>
+                            <div class="metric-label">Top Type</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value" id="todayCount">0</div>
+                            <div class="metric-label">Today</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <span>⭐ Favorites</span>
+                    </div>
+                    <div id="favorites">
+                        <div style="text-align: center; padding: 15px; color: var(--text-muted); font-size: 10px;">
+                            No favorites yet
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <span>📚 Recent History</span>
+                    </div>
+                    <div id="history" class="history"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-title">💾 Export Content</span>
+                <button class="close-btn" onclick="closeExportModal()">×</button>
+            </div>
+            <div class="export-format-grid">
+                <button class="format-btn" onclick="exportAs('txt')">📄 TXT</button>
+                <button class="format-btn" onclick="exportAs('html')">🌐 HTML</button>
+                <button class="format-btn" onclick="exportAs('md')">📝 Markdown</button>
+                <button class="format-btn" onclick="exportAs('json')">📊 JSON</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tone Shifter Modal -->
+    <div class="modal" id="toneModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-title">🎭 Shift Tone</span>
+                <button class="close-btn" onclick="closeToneModal()">×</button>
+            </div>
+            <label>Select New Tone</label>
+            <select id="newTone">
+                <option value="professional">👔 Professional</option>
+                <option value="casual">😊 Casual</option>
+                <option value="enthusiastic">🎉 Enthusiastic</option>
+                <option value="authoritative">📊 Authoritative</option>
+                <option value="friendly">🤝 Friendly</option>
+                <option value="humorous">😄 Humorous</option>
+                <option value="inspirational">✨ Inspirational</option>
+            </select>
+            <button class="btn btn-primary" onclick="applyToneShift()">Apply Tone Shift</button>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let history = JSON.parse(localStorage.getItem('contentHistory') || '[]');
+        let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+        let scheduled = JSON.parse(localStorage.getItem('scheduled') || '[]');
+        let savedTemplates = JSON.parse(localStorage.getItem('savedTemplates') || '[]');
+        let brandVoices = JSON.parse(localStorage.getItem('brandVoices') || '[]');
+        let currentContent = '';
+        let selectedTemplate = null;
+
+        // AI Tools button IDs
+        const aiToolButtons = [
+            'btnParaphrase', 'btnToneShift', 'btnShorten', 'btnLengthen',
+            'btnEmojis', 'btnCTA', 'btnReadability', 'btnEnhance'
+        ];
+
+        // Templates database
+        const templates = {
+            blog: [
+                { name: 'Ultimate Guide', desc: 'Comprehensive guide' },
+                { name: 'Listicle', desc: 'Top 10 style' },
+                { name: 'How-To', desc: 'Step-by-step' },
+                { name: 'Opinion', desc: 'Expert view' }
+            ],
+            social: [
+                { name: 'Thread', desc: 'Multi-part story' },
+                { name: 'Quote', desc: 'Inspirational' },
+                { name: 'Poll', desc: 'Engagement' },
+                { name: 'BTS', desc: 'Behind scenes' }
+            ],
+            email: [
+                { name: 'Welcome', desc: 'New subscriber' },
+                { name: 'Promo', desc: 'Sales campaign' },
+                { name: 'Newsletter', desc: 'Weekly update' },
+                { name: 'Win-Back', desc: 'Re-engage' }
+            ],
+            video: [
+                { name: 'Tutorial', desc: 'Educational' },
+                { name: 'Demo', desc: 'Product showcase' },
+                { name: 'Vlog', desc: 'Personal vlog' },
+                { name: 'Interview', desc: 'Q&A format' }
+            ],
+            product: [
+                { name: 'Features', desc: 'Key features' },
+                { name: 'Benefits', desc: 'Customer value' },
+                { name: 'Compare', desc: 'vs competitors' },
+                { name: 'Story', desc: 'Brand narrative' }
+            ],
+            ad: [
+                { name: 'Direct', desc: 'Action-focused' },
+                { name: 'Brand', desc: 'Awareness' },
+                { name: 'Limited', desc: 'Urgency' },
+                { name: 'Social Proof', desc: 'Testimonial' }
+            ],
+            seo: [
+                { name: 'Pillar', desc: 'Comprehensive' },
+                { name: 'FAQ', desc: 'Q&A format' },
+                { name: 'Local', desc: 'Location-based' },
+                { name: 'Comparison', desc: 'X vs Y' }
+            ],
+            press: [
+                { name: 'Launch', desc: 'Product release' },
+                { name: 'News', desc: 'Announcement' },
+                { name: 'Event', desc: 'Coverage' },
+                { name: 'Partner', desc: 'Collaboration' }
+            ]
+        };
+
+        // Initialize
+        window.onload = function() {
+            updateTemplates();
+            updateHistory();
+            updateAnalytics();
+            updateBrandVoices();
+            updateScheduled();
+            loadDarkMode();
+            updateFavorites();
+            updateAIToolsStatus(); // Initialize button states
+        };
+
+        // Enable/Disable AI Tools based on content availability
+        function updateAIToolsStatus() {
+            const hasContent = currentContent && currentContent.length > 0;
+            const indicator = document.getElementById('toolsStatusIndicator');
+            
+            aiToolButtons.forEach(btnId => {
+                const btn = document.getElementById(btnId);
+                if (btn) {
+                    btn.disabled = !hasContent;
+                }
+            });
+
+            if (hasContent) {
+                indicator.className = 'tools-status-indicator unlocked';
+                indicator.innerHTML = '✅ AI Tools Unlocked - Ready to enhance your content!';
+            } else {
+                indicator.className = 'tools-status-indicator locked';
+                indicator.innerHTML = '🔒 Generate content first to unlock AI Tools';
+            }
+        }
+
+        // Dark mode
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDark);
+            document.querySelector('.header-controls .icon-btn').textContent = isDark ? '☀️' : '🌙';
+        }
+
+        function loadDarkMode() {
+            const isDark = localStorage.getItem('darkMode') === 'true';
+            if (isDark) {
+                document.body.classList.add('dark-mode');
+                document.querySelector('.header-controls .icon-btn').textContent = '☀️';
+            }
+        }
+
+        // Tab switching
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName + '-tab').classList.add('active');
+
+            if (tabName === 'templates') updateTemplates();
+            else if (tabName === 'analytics') { updateAnalytics(); updateHistory(); updateFavorites(); }
+            else if (tabName === 'brand') updateBrandVoices();
+            else if (tabName === 'calendar') updateScheduled();
+            else if (tabName === 'tools') updateAIToolsStatus();
+        }
+
+        // Update templates
+        function updateTemplates() {
+            const type = document.getElementById('contentType').value;
+            const grid = document.getElementById('templateGrid');
+            
+            grid.innerHTML = templates[type].map((tmpl, idx) => `
+                <div class="template-card" onclick="selectTemplate('${type}', ${idx})">
+                    <div class="template-name">${tmpl.name}</div>
+                    <div class="template-desc">${tmpl.desc}</div>
+                </div>
+            `).join('');
+        }
+
+        function selectTemplate(type, idx) {
+            selectedTemplate = { type, template: templates[type][idx] };
+            showStatus('✅ Template: ' + templates[type][idx].name, 'success');
+            switchTab('generate');
+        }
+
+        // Generate content
+        async function generateContent() {
+            const config = {
+                contentType: document.getElementById('contentType').value,
+                industry: document.getElementById('industry').value,
+                topic: document.getElementById('topic').value,
+                length: document.getElementById('length').value,
+                tone: document.getElementById('tone').value,
+                language: document.getElementById('language').value,
+                audience: document.getElementById('audience').value,
+                seoLevel: document.getElementById('seoLevel').value,
+                writingStyle: document.getElementById('writingStyle').value
+            };
+
+            document.getElementById('loading').classList.add('show');
+            document.getElementById('output').classList.remove('show');
+
+            setTimeout(() => {
+                const content = createContent(config);
+                const hashtags = generateHashtags(config.industry, config.topic);
+                const cta = generateCTAText(config.contentType, config.industry);
+                
+                currentContent = content;
+                document.getElementById('generatedText').innerHTML = content;
+                document.getElementById('hashtags').innerHTML = hashtags.map(h => 
+                    `<span class="hashtag" onclick="copyHashtag('${h}')">#${h}</span>`
+                ).join('');
+                document.getElementById('ctaSuggestion').innerHTML = `<strong>💡 CTA Suggestion:</strong> ${cta}`;
+                
+                updateStats(content);
+                displayQualityScore(content);
+                updateAIToolsStatus(); // Enable AI Tools
+                
+                document.getElementById('loading').classList.remove('show');
+                document.getElementById('output').classList.add('show');
+                
+                showStatus('✅ Content generated! AI Tools now available.', 'success');
+
+                saveToHistory({
+                    type: config.contentType,
+                    industry: config.industry,
+                    topic: config.topic,
+                    content: content,
+                    timestamp: new Date().toISOString(),
+                    wordCount: content.split(' ').length,
+                    hashtags: hashtags,
+                    config: config
+                });
+
+                updateAnalytics();
+                updateAnalysis(content);
+            }, 2000);
+        }
+
+        // Quality score
+        function displayQualityScore(content) {
+            const words = content.split(/\s+/).length;
+            const readability = calculateReadability(content);
+            let score = Math.min(100, Math.round((words / 10) + readability + Math.random() * 20));
+            
+            let color, label, desc;
+            if (score >= 90) {
+                color = '#48bb78';
+                label = 'Excellent';
+                desc = 'High-quality content';
+            } else if (score >= 75) {
+                color = '#4299e1';
+                label = 'Good';
+                desc = 'Well-written content';
+            } else if (score >= 60) {
+                color = '#ed8936';
+                label = 'Fair';
+                desc = 'Needs improvement';
+            } else {
+                color = '#f56565';
+                label = 'Poor';
+                desc = 'Requires revision';
+            }
+
+            document.getElementById('qualityScore').innerHTML = `
+                <div class="score-circle" style="background: ${color};">${score}</div>
+                <div class="score-details">
+                    <div class="score-label">${label} Quality</div>
+                    <div class="score-desc">${desc}</div>
+                </div>
+            `;
+        }
+
+        function calculateReadability(text) {
+            const sentences = text.split(/[.!?]+/).length;
+            const words = text.split(/\s+/).length;
+            const avgWordsPerSentence = words / sentences;
+            
+            if (avgWordsPerSentence < 15) return 40;
+            else if (avgWordsPerSentence < 20) return 35;
+            else if (avgWordsPerSentence < 25) return 30;
+            else return 25;
+        }
+
+        // Content creation
+        function createContent(config) {
+            const { contentType, industry, topic, length, tone, audience, writingStyle } = config;
+            
+            let content = '';
+            
+            if (contentType === 'blog') {
+                content = `<h3 style="color: var(--primary);">The Complete ${topic} Guide for ${industry}</h3>
+                    <p>Understanding ${topic} in ${industry} is crucial for ${audience}. This comprehensive guide covers everything you need to know.</p>
+                    <p><strong>Why This Matters:</strong> Industry leaders recognize the importance of ${topic}. By implementing these strategies, you can achieve remarkable results.</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Strategic implementation methods</li>
+                        <li>Data-driven decision making</li>
+                        <li>Best practices and insights</li>
+                        <li>Future trends and predictions</li>
+                    </ul>
+                    <p>Success in ${industry} requires dedication and the right approach. Start implementing these insights today for measurable outcomes.</p>`;
+            } else if (contentType === 'social') {
+                content = `🚀 ${topic} is transforming ${industry}!\n\nHere's what you need to know:\n\n✅ Innovation drives success\n✅ Strategy matters most\n✅ The future is now\n\nReady to level up? 💪`;
+            } else {
+                content = `<h3>${topic} in ${industry}</h3><p>Discover how ${topic} can transform your approach. For ${audience}, this represents a unique opportunity to achieve breakthrough results in ${industry}.</p>`;
+            }
+
+            // Apply writing style
+            if (writingStyle === 'hemingway') {
+                content = content.replace(/very |really |quite /g, '');
+            }
+
+            return content;
+        }
+
+        // Hashtags
+        function generateHashtags(industry, topic) {
+            const industryTags = {
+                technology: ['Tech', 'Innovation', 'AI', 'Digital'],
+                health: ['Health', 'Wellness', 'Fitness', 'Care'],
+                finance: ['Finance', 'Money', 'Investing', 'Wealth'],
+                education: ['Education', 'Learning', 'Skills'],
+                ecommerce: ['Ecommerce', 'Shopping', 'Online'],
+                realestate: ['RealEstate', 'Property', 'Investment'],
+                food: ['Food', 'Foodie', 'Culinary'],
+                travel: ['Travel', 'Adventure', 'Explore'],
+                fashion: ['Fashion', 'Style', 'OOTD'],
+                fitness: ['Fitness', 'Gym', 'Workout'],
+                business: ['Business', 'Entrepreneur', 'Success'],
+                lifestyle: ['Lifestyle', 'Living', 'Inspiration']
+            };
+
+            const base = industryTags[industry] || ['Business', 'Success'];
+            return [topic.replace(/\s+/g, ''), ...base, '2026'].slice(0, 6);
+        }
+
+        function copyHashtag(tag) {
+            navigator.clipboard.writeText('#' + tag);
+            showStatus('📋 Copied #' + tag, 'success');
+        }
+
+        // CTA Generator
+        function generateCTAText(type, industry) {
+            const ctas = {
+                blog: [`Read more insights`, `Subscribe for updates`, `Download our guide`],
+                social: [`Follow for more`, `Share your thoughts`, `Tag a friend`],
+                email: [`Click here to learn more`, `Get started today`, `Claim your offer`],
+                video: [`Subscribe to our channel`, `Watch the full video`, `Turn on notifications`],
+                product: [`Shop now`, `Add to cart`, `Learn more`],
+                ad: [`Get yours today`, `Limited time offer`, `Don't miss out`]
+            };
+            
+            const options = ctas[type] || [`Take action now`, `Learn more`, `Get started`];
+            return options[Math.floor(Math.random() * options.length)];
+        }
+
+        function generateCTA() {
+            if (!currentContent) {
+                showStatus('⚠️ Generate content first', 'warning');
+                return;
+            }
+            
+            const type = document.getElementById('contentType').value;
+            const industry = document.getElementById('industry').value;
+            const cta = generateCTAText(type, industry);
+            
+            currentContent += `\n\n<p style="text-align: center; margin-top: 15px;"><strong style="color: var(--primary); font-size: 14px;">📢 ${cta}</strong></p>`;
+            document.getElementById('generatedText').innerHTML = currentContent;
+            updateStats(currentContent);
+            showStatus('✅ CTA added!', 'success');
+        }
+
+        // AI Tools
+        function paraphraseContent() {
+            if (!currentContent) {
+                showStatus('⚠️ Generate content first', 'warning');
+                return;
+            }
+
+            showStatus('🔄 Paraphrasing...', 'info');
+            
+            setTimeout(() => {
+                let paraphrased = currentContent
+                    .replace(/is crucial/g, 'is essential')
+                    .replace(/important/g, 'vital')
+                    .replace(/achieve/g, 'accomplish')
+                    .replace(/understand/g, 'comprehend')
+                    .replace(/discover/g, 'explore');
+                
+                currentContent = paraphrased;
+                document.getElementById('generatedText').innerHTML = paraphrased;
+                updateStats(paraphrased);
+                showStatus('✅ Content paraphrased!', 'success');
+            }, 1000);
+        }
+
+        function openToneShifter() {
+            if (!currentContent) {
+                showStatus('⚠️ Generate content first', 'warning');
+                return;
+            }
+            document.getElementById('toneModal').classList.add('show');
+        }
+
+        function closeToneModal() {
+            document.getElementById('toneModal').classList.remove('show');
+        }
+
+        function applyToneShift() {
+            const newTone = document.getElementById('newTone').value;
+            showStatus('🎭 Shifting tone...', 'info');
+            
+            setTimeout(() => {
+                if (newTone === 'enthusiastic') {
+                    currentContent = currentContent.replace(/\./g, '!').replace(/good/g, 'amazing').replace(/nice/g, 'fantastic');
+                } else if (newTone === 'professional') {
+                    currentContent = currentContent.replace(/!/g, '.').replace(/amazing/g, 'excellent').replace(/great/g, 'substantial');
+                }
+                
+                document.getElementById('generatedText').innerHTML = currentContent;
+                updateStats(currentContent);
+                closeToneModal();
+                showStatus('✅ Tone shifted to ' + newTone, 'success');
+            }, 1000);
+        }
+
+        function adjustLength(direction) {
+            if (!currentContent) {
+                showStatus('⚠️ Generate content first', 'warning');
+                return;
+            }
+
+            showStatus(direction === 'shorter' ? '⬇️ Shortening...' : '⬆️ Lengthening...', 'info');
+            
+            setTimeout(() => {
+                if (direction === 'shorter') {
+                    const sentences = currentContent.split('. ');
+                    currentContent = sentences.slice(0, Math.max(3, Math.floor(sentences.length * 0.7))).join('. ') + '.';
+                } else {
+                    currentContent += `\n\n<p>Additionally, consider these important factors that contribute to overall success and long-term sustainability in achieving your goals.</p>`;
+                }
+                
+                document.getElementById('generatedText').innerHTML = currentContent;
+                updateStats(currentContent);
+                showStatus('✅ Length adjusted!', 'success');
+            }, 1000);
+        }
+
+        function injectEmojis() {
+            if (!currentContent) {
+                showStatus('⚠️ Generate content first', 'warning');
+                return;
+            }
+
+            const emojis = ['✨', '🚀', '💡', '🎯', '💪', '🌟', '⚡', '🔥'];
+            let enhanced = currentContent
+                .replace(/important/g, 'important ✨')
+                .replace(/success/g, 'success 🚀')
+                .replace(/key/g, 'key 🔑')
+                .replace(/goal/g, 'goal 🎯');
+            
+            currentContent = enhanced;
+            document.getElementById('generatedText').innerHTML = enhanced;
+            updateStats(enhanced);
+            showStatus('✅ Emojis added! 😊', 'success');
+        }
+
+        function improveReadability() {
+            if (!currentContent) {
+                showStatus('⚠️ Generate content first', 'warning');
+                return;
+            }
+
+            showStatus('📖 Improving readability...', 'info');
+            
+            setTimeout(() => {
+                let improved = currentContent
+                    .replace(/utilize/g, 'use')
+                    .replace(/implement/g, 'use')
+                    .replace(/approximately/g, 'about')
+                    .replace(/numerous/g, 'many');
+                
+                currentContent = improved;
+                document.getElementById('generatedText').innerHTML = improved;
+                updateStats(improved);
+                displayQualityScore(improved);
+                showStatus('✅ Readability improved!', 'success');
+            }, 1000);
+        }
+
+        function enhanceContent() {
+            if (!currentContent) {
+                showStatus('⚠️ Generate content first', 'warning');
+                return;
+            }
+
+            const type = document.getElementById('enhancementType').value;
+            showStatus('✨ Enhancing content...', 'info');
+            
+            setTimeout(() => {
+                if (type === 'seo') {
+                    currentContent += `\n\n<p><strong>Key Takeaways:</strong> Optimize, analyze, and improve your strategy for maximum impact.</p>`;
+                } else if (type === 'engagement') {
+                    currentContent += `\n\n<p>What are your thoughts? Share your experience in the comments below! 💬</p>`;
+                }
+                
+                document.getElementById('generatedText').innerHTML = currentContent;
+                updateStats(currentContent);
+                showStatus('✅ Content enhanced!', 'success');
+            }, 1000);
+        }
+
+        function updateAnalysis(content) {
+            const words = content.split(/\s+/).length;
+            const sentences = content.split(/[.!?]+/).length;
+            const avgWords = Math.round(words / sentences);
+            
+            document.getElementById('analysisResults').innerHTML = `
+                <div style="padding: 10px;">
+                    <div style="margin-bottom: 8px;">
+                        <strong style="font-size: 10px; color: var(--text-primary);">Readability Score</strong>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${Math.min(100, avgWords * 3)}%"></div>
+                        </div>
+                    </div>
+                    <div style="font-size: 9px; color: var(--text-muted);">
+                        Average: ${avgWords} words/sentence<br>
+                        Total sentences: ${sentences}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Batch generation
+        async function generateBatch() {
+            const count = parseInt(document.getElementById('batchCount').value);
+            const type = document.getElementById('batchType').value;
+            const output = document.getElementById('batchOutput');
+
+            output.innerHTML = '<div class="loading show"><div class="spinner"></div><div style="font-size: 11px;">Generating batch...</div></div>';
+
+            setTimeout(() => {
+                output.innerHTML = '';
+                
+                for (let i = 0; i < count; i++) {
+                    const content = `<p><strong>Piece ${i + 1}:</strong> High-quality ${type} content with engaging narrative and compelling call-to-action. Perfect for your audience.</p>`;
+                    const div = document.createElement('div');
+                    div.className = 'history-item';
+                    div.innerHTML = `
+                        <div class="history-item-header">
+                            <span class="history-item-type">${type.toUpperCase()} #${i + 1}</span>
+                            <button class="quick-btn copy" onclick="copyBatchItem(${i})">📋</button>
+                        </div>
+                        <div id="batch-${i}">${content}</div>
+                    `;
+                    output.appendChild(div);
+
+                    saveToHistory({
+                        type: type,
+                        industry: 'batch',
+                        topic: `Batch ${i + 1}`,
+                        content: content,
+                        timestamp: new Date().toISOString(),
+                        wordCount: content.split(' ').length
+                    });
+                }
+
+                showStatus(`✅ Generated ${count} pieces!`, 'success');
+                updateAnalytics();
+            }, 2500);
+        }
+
+        function copyBatchItem(index) {
+            const text = document.getElementById(`batch-${index}`).textContent;
+            navigator.clipboard.writeText(text);
+            showStatus('📋 Copied!', 'success');
+        }
+
+        // Calendar & Scheduling
+        function scheduleContent() {
+            if (!currentContent) {
+                showStatus('⚠️ Generate content first', 'warning');
+                return;
+            }
+
+            const date = document.getElementById('scheduleDate').value;
+            const time = document.getElementById('postTime').value;
+
+            if (!date) {
+                showStatus('⚠️ Select a date', 'warning');
+                return;
+            }
+
+            scheduled.push({
+                content: currentContent,
+                date: date,
+                time: time,
+                timestamp: new Date().toISOString()
+            });
+
+            localStorage.setItem('scheduled', JSON.stringify(scheduled));
+            updateScheduled();
+            showStatus('✅ Content scheduled!', 'success');
+        }
+
+        function updateScheduled() {
+            const div = document.getElementById('scheduledPosts');
+            
+            if (scheduled.length === 0) {
+                div.innerHTML = '<div style="text-align: center; padding: 15px; color: var(--text-muted); font-size: 10px;">No scheduled content</div>';
+                return;
+            }
+
+            div.innerHTML = scheduled.slice(0, 10).map((item, idx) => `
+                <div class="calendar-item">
+                    <div class="calendar-date">${new Date(item.date).toLocaleDateString()}</div>
+                    <div class="calendar-content">${item.content.substring(0, 80).replace(/<[^>]*>/g, '')}...</div>
+                </div>
+            `).join('');
+        }
+
+        // Brand Voice
+        function updateBrandVoices() {
+            const div = document.getElementById('brandVoices');
+            
+            const defaultVoices = [
+                { name: 'Professional Corporate', desc: 'Formal, authoritative tone for B2B' },
+                { name: 'Friendly Startup', desc: 'Casual, innovative, energetic' },
+                { name: 'Luxury Brand', desc: 'Elegant, exclusive, sophisticated' },
+                { name: 'Tech Innovator', desc: 'Forward-thinking, technical, precise' }
+            ];
+
+            const allVoices = [...defaultVoices, ...brandVoices];
+
+            div.innerHTML = allVoices.map((voice, idx) => `
+                <div class="brand-voice-card" onclick="applyBrandVoice(${idx})">
+                    <div class="brand-voice-name">${voice.name}</div>
+                    <div class="brand-voice-desc">${voice.desc}</div>
+                </div>
+            `).join('');
+        }
+
+        function createBrandVoice() {
+            const name = prompt('Brand Voice Name:');
+            const desc = prompt('Description:');
+            
+            if (name && desc) {
+                brandVoices.push({ name, desc });
+                localStorage.setItem('brandVoices', JSON.stringify(brandVoices));
+                updateBrandVoices();
+                showStatus('✅ Brand voice created!', 'success');
+            }
+        }
+
+        function applyBrandVoice(idx) {
+            showStatus('✅ Brand voice applied!', 'success');
+        }
+
+        // Theme
+        function changeTheme(theme) {
+            const themes = {
+                purple: { start: '#667eea', end: '#764ba2' },
+                pink: { start: '#f093fb', end: '#f5576c' },
+                blue: { start: '#4facfe', end: '#00f2fe' },
+                green: { start: '#43e97b', end: '#38f9d7' },
+                sunset: { start: '#fa709a', end: '#fee140' }
+            };
+
+            const selected = themes[theme];
+            document.documentElement.style.setProperty('--bg-gradient-start', selected.start);
+            document.documentElement.style.setProperty('--bg-gradient-end', selected.end);
+            
+            document.querySelectorAll('.theme-option').forEach(opt => opt.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            localStorage.setItem('theme', theme);
+            showStatus('✅ Theme changed!', 'success');
+        }
+
+        // Export
+        function openExportModal() {
+            if (!currentContent) {
+                showStatus('⚠️ Generate content first', 'warning');
+                return;
+            }
+            document.getElementById('exportModal').classList.add('show');
+        }
+
+        function closeExportModal() {
+            document.getElementById('exportModal').classList.remove('show');
+        }
+
+        function exportAs(format) {
+            let content = currentContent.replace(/<[^>]*>/g, '');
+            let mimeType = 'text/plain';
+            let extension = format;
+
+            if (format === 'html') {
+                content = currentContent;
+                mimeType = 'text/html';
+            } else if (format === 'md') {
+                content = currentContent.replace(/<h3[^>]*>/g, '### ').replace(/<\/h3>/g, '\n\n');
+                mimeType = 'text/markdown';
+            } else if (format === 'json') {
+                content = JSON.stringify({ content: currentContent, timestamp: new Date().toISOString() }, null, 2);
+                mimeType = 'application/json';
+            }
+
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `content-${Date.now()}.${extension}`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            closeExportModal();
+            showStatus(`💾 Exported as ${format.toUpperCase()}!`, 'success');
+        }
+
+        // Quick actions
+        function copyContent() {
+            const text = currentContent.replace(/<[^>]*>/g, '');
+            navigator.clipboard.writeText(text);
+            showStatus('📋 Copied!', 'success');
+        }
+
+        function shareContent() {
+            if (navigator.share) {
+                navigator.share({
+                    title: '2026 Content Pipeline',
+                    text: currentContent.replace(/<[^>]*>/g, '')
+                });
+            } else {
+                copyContent();
+            }
+        }
+
+        function starContent() {
+            if (!currentContent) return;
+            
+            favorites.push({
+                content: currentContent,
+                timestamp: new Date().toISOString()
+            });
+            
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            showStatus('⭐ Added to favorites!', 'success');
+            updateFavorites();
+        }
+
+        function updateFavorites() {
+            const div = document.getElementById('favorites');
+            
+            if (favorites.length === 0) {
+                div.innerHTML = '<div style="text-align: center; padding: 15px; color: var(--text-muted); font-size: 10px;">No favorites yet</div>';
+                return;
+            }
+
+            div.innerHTML = favorites.slice(0, 5).map((item, idx) => `
+                <div class="history-item">
+                    <div>${item.content.substring(0, 100).replace(/<[^>]*>/g, '')}...</div>
+                </div>
+            `).join('');
+        }
+
+        function saveCurrentAsTemplate() {
+            if (!currentContent) {
+                showStatus('⚠️ Generate content first', 'warning');
+                return;
+            }
+
+            const name = prompt('Template name:');
+            if (name) {
+                savedTemplates.push({
+                    name: name,
+                    content: currentContent,
+                    timestamp: new Date().toISOString()
+                });
+                localStorage.setItem('savedTemplates', JSON.stringify(savedTemplates));
+                showStatus('💾 Template saved!', 'success');
+            }
+        }
+
+        // Stats
+        function updateStats(content) {
+            const text = content.replace(/<[^>]*>/g, '');
+            const words = text.split(/\s+/).filter(w => w.length > 0).length;
+            const chars = text.length;
+            const readTime = Math.ceil(words / 200);
+            const engagement = Math.min(100, Math.round(words / 5 + Math.random() * 30));
+
+            document.getElementById('wordCount').textContent = words;
+            document.getElementById('charCount').textContent = chars;
+            document.getElementById('readTime').textContent = readTime + 'm';
+            document.getElementById('engagement').textContent = engagement;
+        }
+
+        // History & Analytics
+        function saveToHistory(item) {
+            history.unshift(item);
+            if (history.length > 100) history = history.slice(0, 100);
+            localStorage.setItem('contentHistory', JSON.stringify(history));
+        }
+
+        function updateHistory() {
+            const div = document.getElementById('history');
+            if (history.length === 0) {
+                div.innerHTML = '<div style="text-align: center; padding: 15px; color: var(--text-muted); font-size: 10px;">No history</div>';
+                return;
+            }
+
+            div.innerHTML = history.slice(0, 10).map(item => `
+                <div class="history-item">
+                    <div class="history-item-header">
+                        <span class="history-item-type">${item.type.toUpperCase()}</span>
+                        <span style="font-size: 9px; color: var(--text-muted);">${new Date(item.timestamp).toLocaleDateString()}</span>
+                    </div>
+                    <div style="font-weight: 600; margin: 4px 0; color: var(--text-primary); font-size: 10px;">${item.topic}</div>
+                    <div style="color: var(--text-secondary); font-size: 9px;">${item.content.substring(0, 80).replace(/<[^>]*>/g, '')}...</div>
+                </div>
+            `).join('');
+        }
+
+        function updateAnalytics() {
+            document.getElementById('totalGenerated').textContent = history.length;
+            
+            if (history.length > 0) {
+                const avgWords = Math.round(history.reduce((sum, item) => sum + item.wordCount, 0) / history.length);
+                document.getElementById('avgLength').textContent = avgWords;
+
+                const typeCounts = history.reduce((acc, item) => {
+                    acc[item.type] = (acc[item.type] || 0) + 1;
+                    return acc;
+                }, {});
+                const mostUsed = Object.entries(typeCounts).sort((a, b) => b[1] - a[1])[0];
+                document.getElementById('mostUsedType').textContent = mostUsed ? mostUsed[0] : '—';
+
+                const today = new Date().toDateString();
+                const todayCount = history.filter(item => 
+                    new Date(item.timestamp).toDateString() === today
+                ).length;
+                document.getElementById('todayCount').textContent = todayCount;
+            }
+        }
+
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = message;
+            statusDiv.classList.add('show');
+            setTimeout(() => statusDiv.classList.remove('show'), 3000);
+        }
+
+        function openSettings() {
+            alert('Settings panel - Theme, preferences, and more! 🎨');
+        }
+    </script>
+</body>
+</html>
